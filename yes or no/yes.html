@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yay! 💕</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  h1 {
+    color: #ff2d55;
+    animation: pop 1.5s infinite;
+  }
+
+  @keyframes pop {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .teddies {
+    font-size: 100px;
+    display: flex;
+    gap: 20px;
+    animation: kiss 2s infinite;
+  }
+
+  @keyframes kiss {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: rise 5s linear infinite;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Enaku theriyum nee YES than soluvanu 💖</h1>
+
+<div class="teddies">
+  <img src="happyteddy.jpg" alt="Happy Teddy" style="width:180px; height:auto; border-radius:12px; display:block; margin:0 auto; transform: rotate(90deg); transform-origin: center;">
+</div>
+
+<p>I am the happiest person in the world now because of you my pookie🎀💖</p>
+
+<!-- Hearts -->
+<div class="heart" style="left:20%;">💖</div>
+<div class="heart" style="left:40%; animation-delay:1s;">💕</div>
+<div class="heart" style="left:60%; animation-delay:2s;">💘</div>
+<div class="heart" style="left:80%; animation-delay:3s;">💗</div>
+<br><br>
+<button onclick="goNext()" style="
+  padding: 12px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: #ff2d55;
+  color: white;
+  cursor: pointer;
+">
+  Next 💌
+</button>
+
+<script>
+  function goNext() {
+    window.location.href = "message.html";
+  }
+</script>
+
+
+</body>
+</html>
+
+

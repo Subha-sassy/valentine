@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+
+    /* Background image */
+    background: url("ourphoto.jpeg") no-repeat center center/cover;
+  }
+
+  h1 {
+    color: #ff2d55;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .letter-box {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 420px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    font-size: 20px;
+    color: #333;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation: fade 0.5s ease;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ff2d55;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  /* Heart pulse animation for finish */
+  .finish {
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<h1>For You 😘💖</h1>
+
+<div class="letter-box" id="letterBox">
+  To My favourite person ❤️<br>
+  Idhu en chinna virtual message… just for you 💕
+</div>
+
+<button id="nextBtn" onclick="nextMessage()">Next 💌</button>
+
+<script>
+  const messages = [
+    "To My favourite person ❤️<br>This is my little virtual message just for you💕",
+
+    "Un kooda irundhaa ellame special ah dhan feel aagudhu… 💖<br>Namma innum nerula meet pannathu illa… aana appadiye irundhaalum…",
+
+    "Random ah start aana oru Instagram friendship,<br>ippadi en life-la ivlo special place edukkum nu naan nenakkave illa 🥹",
+
+    "Namma rendu perukkum pidikkum nu theriyum…<br>Innum clear-aa solikala… aana indha chinna website-la<br>naan en chinna feeling-a solliten 💕",
+
+    "Un kooda pesinaale enakku smile varum,<br>un messages enna romba happy pannum 😄<br>Distance irundhaalum, heart-la nee romba close 💖",
+
+    "Indha beginning chinna irundhaalum,<br>namma story romba azhaga irukkanum nu aasai ✨",
+
+    "– Yours, Pookie 😊💕<br><br>Happy Valentine’s Day 💖"
+  ];
+
+  let index = 0;
+  const box = document.getElementById("letterBox");
+  const btn = document.getElementById("nextBtn");
+
+  function nextMessage() {
+    if (index < messages.length - 1) {
+      index++;
+      box.innerHTML = messages[index];
+
+      // If this is the last message, change button to heart finish
+      if (index === messages.length - 1) {
+        btn.innerHTML = "❤️ Finish";
+        btn.classList.add("finish");
+      }
+    } else {
+      // Last click: just show a sweet ending, no redirect
+      box.innerHTML = "❤️ Always yours, Pookie ❤️";
+      btn.style.display = "none"; // hide button after finish
+    }
+  }
+</script>
+</body>
+</html>
